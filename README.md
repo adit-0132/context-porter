@@ -28,20 +28,17 @@ Context Porter extracts conversations from ChatGPT, Claude, Gemini et Grok conve
 
 1. Clone this repository:
 ```bash
-   git clone https://github.com/yourusername/context-porter.git
+   git clone https://github.com/adit-0132/context-porter.git
    cd context-porter
 ```
 
-2. Install dependencies:
-```bash
-   npm install
-```
-
-3. Load extension in Chrome:
+2. Load the extension in Chrome:
    - Open `chrome://extensions/`
-   - Enable "Developer mode"
+   - Turn on Developer mode
    - Click "Load unpacked"
-   - Select the `extension/` directory
+   - Select the `extension/` folder
+
+There is no install or build step. After you change a file, click the reload icon on the Context Porter card.
 
 ---
 
@@ -49,25 +46,19 @@ Context Porter extracts conversations from ChatGPT, Claude, Gemini et Grok conve
 
 ### Exporting a Conversation
 
-1. Open a chat on ChatGPT or Claude
+1. Open a chat on ChatGPT, Claude, Gemini, or Grok
 2. Click the Context Porter extension icon
 3. Click "Export Chat"
 4. Save the `.llmchat` file
 
 ### Importing to Another Platform
 
-#### Option 1: Direct Import (Coming Soon)
-The extension will support one-click import.
+The popup converts a `.llmchat` file to markdown. It does not inject the conversation into the other site.
 
-#### Option 2: Manual Import (Current)
-1. Convert `.llmchat` to markdown:
-```bash
-   node llmchat-to-markdown.js conversation.llmchat
-```
-
-2. Upload the generated `.md` file to ChatGPT or Claude using their file upload feature
-
-3. Add a prompt like: "Continue helping me with this topic"
+1. Click the Context Porter icon.
+2. Under Import, click **Convert to Markdown** and choose a `.llmchat` file, or paste one from the clipboard.
+3. Upload the downloaded `.md` file to ChatGPT, Claude, Gemini, or Grok, or paste it into the chat.
+4. Add a prompt like: "Continue helping me with this topic"
 
 ---
 
@@ -104,17 +95,21 @@ A standardized JSON format for LLM conversations:
 ### Project Structure
 ```
 context-porter/
-├── extension/              # Chrome extension files
+├── extension/                 # Load this folder unpacked
 │   ├── manifest.json
+│   ├── background.js
 │   ├── popup.html
+│   ├── popup.css
 │   ├── popup.js
-│   └── content-scripts/
-│       ├── chatgpt.js
-│       └── claude.js
-├── converters/             # Conversion scripts
-│   ├── chatgpt-to-llmchat.js
-│   ├── claude-to-llmchat.js
-│   └── llmchat-to-markdown.js
+│   ├── content-scripts/
+│   │   ├── chatgpt.js
+│   │   ├── claude.js
+│   │   ├── gemini.js
+│   │   ├── grok.js
+│   │   └── grok-fetch.js
+│   ├── compression/
+│   └── icons/
+├── progress.md
 └── README.md
 ```
 
@@ -130,38 +125,9 @@ context-porter/
 |----------|--------|--------|
 | ChatGPT  | ✓      | ✓      |
 | Claude   | ✓      | ✓      |
-| Gemini   | Planned| Planned|
+| Gemini   | ✓      | ✓      |
+| Grok     | ✓      | ✓      |
 | Perplexity| Planned| Planned|
-
----
-
-## Manual Conversion (Without Extension)
-
-### ChatGPT Export
-
-1. Open ChatGPT conversation
-2. Open browser console (F12)
-3. Run the extraction script:
-```javascript
-   // See docs/manual-export.md for full script
-```
-4. Convert to .llmchat:
-```bash
-   node converters/chatgpt-to-llmchat.js chatgpt_export.json
-```
-
-### Claude Export
-
-1. Open Claude conversation
-2. Open browser console (F12)
-3. Run the extraction script:
-```javascript
-   // See docs/manual-export.md for full script
-```
-4. Convert to .llmchat:
-```bash
-   node converters/claude-to-llmchat.js claude_export.json
-```
 
 ---
 
@@ -199,18 +165,14 @@ The extension uses your existing browser session cookies. It never stores or tra
 
 Contributions welcome. Focus areas:
 
-1. **Additional platforms** - Gemini, Perplexity, Grok support
+1. **Additional platforms** - Perplexity, and any site that is not supported yet
 2. **Direct import** - Eliminate manual markdown upload step
 3. **Artifact preservation** - Better handling of platform-specific features
 4. **Compression** - Smart summarization for oversized conversations
 
 ### Development Setup
-```bash
-git clone https://github.com/yourusername/context-porter.git
-cd context-porter
-npm install
-npm run build
-```
+
+There is no `package.json` and no build step. Clone the repo and load `extension/` unpacked, as in [Installation](#installation). Reload the extension on `chrome://extensions/` after each change.
 
 ---
 
@@ -244,13 +206,13 @@ A: Copy-paste loses formatting, code blocks, attachments, and metadata. Also ted
 A: Yes. Export works regardless of account tier. Import requires file upload capability (available on most free tiers).
 
 **Q: Can I edit .llmchat files?**  
-A: Yes, they're just JSON. Edit with any text editor, then convert to markdown.
+A: Yes, they're just JSON. Edit with any text editor, then use **Convert to Markdown** in the popup.
 
 **Q: What if the destination LLM doesn't support file upload?**  
 A: Paste the markdown content directly into the chat. May hit character limits on very long conversations.
 
 **Q: Is my data sent anywhere?**  
-A: No. All conversion happens locally in your browser or via local Node.js scripts.
+A: No. All conversion happens locally in your browser.
 
 ---
 
