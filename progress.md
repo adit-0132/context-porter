@@ -10,7 +10,7 @@ A Chrome extension that exports LLM conversations from ChatGPT, Claude, Gemini, 
 
 | Platform | URL | Extraction Method |
 |----------|-----|-------------------|
-| ChatGPT | `chatgpt.com`, `chat.Claude.com` | Internal REST API (`/backend-api/conversation/:id`) with auth token intercepted by background worker |
+| ChatGPT | `chatgpt.com`, `chat.openai.com` | Internal REST API (`/backend-api/conversation/:id`) with auth token intercepted by background worker |
 | Claude | `claude.ai` | Internal REST API (`/api/organizations/:orgId/chat_conversations/:id`) via session cookie; **shared chats** (`/share/:id`) supported via DOM scraping |
 | Gemini | `gemini.google.com` | DOM scraping — 3 fallback strategies (custom elements → role attributes → sibling pairs) with HTML→markdown conversion |
 | Grok | `grok.com` | Internal REST API (`/rest/app-chat/conversations/:id/load-responses`) — fetch intercepted in MAIN world to bypass CSP and origin restrictions |
@@ -319,7 +319,7 @@ Full pipeline at 40%:
   Topics: json, javascript, conversation, console, chatgpt
 ```
 
-All 49 unit tests pass (segmenter, tfidf, graph, ranker, composer) against real conversation fixtures.
+There is no automated test suite right now.
 
 ---
 
